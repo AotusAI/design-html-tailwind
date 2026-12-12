@@ -14,5 +14,16 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "index.html": "<!doctype html>\n<html>\n<body>\n  <h1 class=\"text-3xl\">Static landing page</h1>\n</body>\n</html>\n",
+    "partials/footer.html": "<footer>\n  <p>Made with care</p>\n</footer>\n",
+    "tailwind.config.js": "export default { content: ['./**/*.html'] };\n"
+  },
+  "production": {
+    "dist/index.html": "<!doctype html><h1 class=\"text-3xl\">Static landing page</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"text-3xl\">Static landing page</h1><footer><p id=\"foot\">Made with care</p></footer></body>\n"
+  }
 }
