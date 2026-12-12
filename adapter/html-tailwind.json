@@ -1,0 +1,82 @@
+{
+  "id": "html-tailwind",
+  "name": "HTML + Tailwind",
+  "version": "1.0.0",
+  "tier": 1,
+  "description": "Static HTML sites, with or without Tailwind.",
+  "detect": {
+    "files": [
+      "index.html",
+      "tailwind.config.{js,ts,cjs,mjs}"
+    ],
+    "weights": {
+      "file": 0.3
+    },
+    "threshold": 0.3,
+    "excludeFiles": [
+      "next.config.{js,mjs,ts,cjs}",
+      "nuxt.config.{ts,js,mjs}",
+      "astro.config.{js,mjs,ts}",
+      "svelte.config.{js,mjs,ts}",
+      "angular.json",
+      "composer.json",
+      "Gemfile",
+      "manage.py"
+    ]
+  },
+  "devServer": {
+    "command": "npx --yes serve -l 4173 .",
+    "url": "http://localhost:4173",
+    "alternatives": [
+      {
+        "when": "vite.config.{js,ts,mjs}",
+        "command": "npm run dev",
+        "url": "http://localhost:5173"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "partials/**/*.html",
+      "components/**/*.html"
+    ],
+    "exclude": [],
+    "kind": "html-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.html",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "tailwind-theme",
+      "path": "tailwind.config.js"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "**/*.html"
+    ]
+  },
+  "promote": {
+    "routeFile": "{route}.html",
+    "indexFile": "index.html",
+    "componentFile": "partials/{kebab}.html",
+    "assetDir": "assets/",
+    "assetUrl": "assets/",
+    "fontDir": "assets/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/fonts.css",
+    "motion": "tailwind",
+    "rules": "Write plain HTML with Tailwind classes. Link fonts.css in <head>."
+  },
+  "editRulesFile": "skills/html-tailwind-design/SKILL.md"
+}
